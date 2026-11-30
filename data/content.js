@@ -69,11 +69,11 @@ export const personalData = {
       id: 'trapinsight',
       number: '03',
       category: 'Visão computacional',
-      title: 'TrapInsight',
-      description: 'Projeto de visão computacional em desenvolvimento.',
+      title: 'TrapSight',
+      description: 'Mede pela foto quanto de uma armadilha adesiva já está coberta por insetos e estima em quantos dias ela satura, para decidir a hora de trocar o refil. Segmentação com U-Net (Dice 0,966 em imagens sintéticas), API e app instalável.',
       status: 'in-progress',
       featured: true,
-      stack: [],
+      stack: ['Python', 'TypeScript', 'FastAPI', 'Docker'],
       visual: 'vision',
       links: {}
     }

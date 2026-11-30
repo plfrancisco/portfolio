@@ -100,10 +100,10 @@ export const en = {
       },
       trapinsight: {
         category: 'Computer vision',
-        title: 'TrapInsight',
-        description: 'Computer vision project in development.',
-        status: 'In development',
-        visualCaption: 'Visual concept · computer vision'
+        title: 'TrapSight',
+        description: 'Measures from a photo how much of a sticky trap is already covered by insects and estimates how many days until it saturates, so the refill is replaced at the right time. U-Net segmentation (Dice 0.966 on synthetic images), API, and installable app.',
+        status: 'Prototype · real-photo validation pending',
+        visualCaption: 'Sticky trap · computer vision coverage'
       }
     }
   },

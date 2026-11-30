@@ -100,10 +100,10 @@ export const pt = {
       },
       trapinsight: {
         category: 'Visão computacional',
-        title: 'TrapInsight',
-        description: 'Projeto de visão computacional em desenvolvimento.',
-        status: 'Em desenvolvimento',
-        visualCaption: 'Conceito visual · visão computacional'
+        title: 'TrapSight',
+        description: 'Mede pela foto quanto de uma armadilha adesiva já está coberta por insetos e estima em quantos dias ela satura, para decidir a hora de trocar o refil. Segmentação com U-Net (Dice 0,966 em imagens sintéticas), API e app instalável.',
+        status: 'Protótipo · validação com fotos reais pendente',
+        visualCaption: 'Armadilha adesiva · cobertura por visão computacional'
       }
     }
   },
