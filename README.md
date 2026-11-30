@@ -13,7 +13,7 @@
 ## O que entrega
 
 - **Síntegra Twin:** gêmeo digital de previsão de demanda que se narra sozinho. Três agentes (Scout, Keeper e Director) processam eventos e a previsão reage a cenários injetados.
-- **Projetos:** soluções em dados, IoT e visão computacional, com links para demonstração e código quando disponíveis.
+- **Projetos:** visão computacional aplicada (TrapSight), com links para demonstração, imagens de teste e código.
 - **Rede de competências:** grafo interativo das tecnologias que uso. Passar o mouse acende as conexões e clicar filtra os projetos relacionados.
 - **Trajetória:** experiência e formação, alternadas por abas.
 - **Contato:** links e cópia rápida do e-mail.
@@ -54,6 +54,8 @@ O conteúdo dos projetos fica em [`data/content.js`](data/content.js) e os texto
 ## Créditos
 
 Logos das tecnologias do [Simple Icons](https://simpleicons.org/); as marcas pertencem aos respectivos donos.
+
+As telas em `public/projects/` são do aplicativo em um iPhone 11 simulado, com dados fictícios. As fotos de armadilha que aparecem nelas vêm do [TrapSight](https://github.com/plfrancisco/trapsight-pi3#créditos-e-dados), que traz os créditos dos conjuntos de dados usados (iNaturalist e conjuntos sob CC BY 4.0).
 
 ## Autor
 

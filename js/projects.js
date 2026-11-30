@@ -86,7 +86,11 @@ function createProjectCard(project) {
   visualFrame.className = 'project-viz-frame';
   visualFrame.setAttribute('aria-hidden', 'true');
   const kind = { vision: 'vision', bars: 'analytics', sonar: 'iot' }[project.visual];
-  visualFrame.innerHTML = '<div class="semantic-art is-running">' + projectIcon(kind) + '</div>';
+  visualFrame.innerHTML = project.screens
+    ? '<div class="phone-screens">'
+      + project.screens.map((src) => '<img src="' + src + '" alt="" width="414" height="896" loading="lazy">').join('')
+      + '</div>'
+    : '<div class="project-art semantic-art is-running">' + projectIcon(kind) + '</div>';
   const caption = document.createElement('span');
   caption.className = 'project-viz-caption';
   caption.dataset.projectVisualCaption = '';
@@ -97,11 +101,12 @@ function createProjectCard(project) {
   motionToggle.dataset.visionToggle = '';
   motionToggle.setAttribute('aria-pressed', 'false');
   motionToggle.addEventListener('click', () => {
-    const running = visualFrame.querySelector('.semantic-art').classList.toggle('is-running');
+    const running = visualFrame.querySelector('.project-art').classList.toggle('is-running');
     motionToggle.setAttribute('aria-pressed', String(!running));
     applyProjectTranslations();
   });
-  content.appendChild(motionToggle);
+  if (!project.screens) content.appendChild(motionToggle);
+  if (project.video) content.appendChild(createVideoToggle(project.video, visualFrame));
 
   title.id = 'project-' + project.id + '-title';
   card.setAttribute('aria-labelledby', title.id);
@@ -114,6 +119,35 @@ function createProjectCard(project) {
   if (toggle) content.appendChild(toggle);
   card.append(content, visualFrame);
   return card;
+}
+
+/** Alterna entre as telas e o vídeo; o arquivo só é baixado no primeiro clique. */
+function createVideoToggle(source, frame) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'vision-toggle';
+  button.dataset.videoToggle = '';
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', () => {
+    const open = frame.querySelector('video');
+    if (open) {
+      open.remove();
+    } else {
+      const video = document.createElement('video');
+      video.className = 'phone-video';
+      video.src = source;
+      video.controls = true;
+      video.muted = true;
+      video.playsInline = true;
+      frame.appendChild(video);
+      video.play().catch(() => {});
+      video.scrollIntoView({ block: 'nearest' });
+    }
+    frame.querySelector('.phone-screens').hidden = !open;
+    button.setAttribute('aria-pressed', String(!open));
+    applyProjectTranslations();
+  });
+  return button;
 }
 
 /** Links externos do projeto; os rótulos vêm do dicionário de idioma. */
@@ -149,6 +183,11 @@ function applyProjectTranslations() {
     if (status && translated.status) status.textContent = translated.status;
     const visualCaption = card.querySelector('[data-project-visual-caption]');
     if (visualCaption && translated.visualCaption) visualCaption.textContent = translated.visualCaption;
+    const videoToggle = card.querySelector('[data-video-toggle]');
+    if (videoToggle) {
+      const labels = DICTIONARIES[getCurrentLang()].projects.videoLabels;
+      videoToggle.textContent = videoToggle.getAttribute('aria-pressed') === 'true' ? labels.close : labels.open;
+    }
     const toggle = card.querySelector('[data-vision-toggle]');
     if (toggle) toggle.textContent = getCurrentLang() === 'en' ? (toggle.getAttribute('aria-pressed') === 'true' ? 'Play visual' : 'Pause visual') : (toggle.getAttribute('aria-pressed') === 'true' ? 'Reproduzir visual' : 'Pausar visual');
   });

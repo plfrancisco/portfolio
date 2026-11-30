@@ -79,31 +79,20 @@ export const en = {
     modelLabel: 'Machine learning model',
     modelAccuracy: 'Half-year planning accuracy',
     evaluationContext: 'Retrospective practical validation across 8 products using 2025 data. Result reported by the developer.',
-    baselineContext: 'In the same year, the previous planning process recorded 35% quarterly accuracy. The results use different aggregation periods and are not a direct comparison.'
+    simulationNote: 'Illustrative simulation.'
   },
   projects: {
     title: 'Projects',
+    videoLabels: { open: '▶ Watch video (33 s)', close: 'Back to screens' },
     linkLabels: { demo: 'Demo (login required)', testImages: 'Test images', code: 'Code and test account' },
-    subtitle: 'Selected work and experiments in data, IoT, and computer vision',
+    subtitle: 'Computer vision applied to a real pest-control problem',
     items: {
-      '01': {
-        category: 'Data',
-        title: 'Hospital Data Analytics',
-        visualCaption: 'Hospital data · exploratory analysis',
-        description: 'Exploratory hospital data analysis that generates indicators to support decisions.'
-      },
-      '02': {
-        category: 'IoT',
-        title: 'IoT Fish Farming Simulator',
-        visualCaption: 'Fish farming · sensor simulation',
-        description: 'Sensor simulator for fish-farming monitoring, applying IoT concepts.'
-      },
       trapinsight: {
         category: 'Computer vision',
         title: 'TrapSight',
         description: 'Measures from a photo how much of a sticky trap is already covered by insects and estimates how many days until it saturates, so the refill is replaced at the right time. U-Net segmentation (Dice 0.966 on synthetic images), API, and installable app.',
         status: 'Prototype · real-photo validation pending',
-        visualCaption: 'Sticky trap · computer vision coverage'
+        visualCaption: 'Screens on a simulated iPhone 11 · sample data'
       }
     }
   },

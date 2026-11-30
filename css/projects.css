@@ -405,3 +405,35 @@
 .project-card__links a:focus-visible {
   border-color: var(--gold);
 }
+
+/* Telas do aplicativo em formato de celular */
+.phone-screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 15rem));
+  justify-content: center;
+  align-items: start;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  padding: 4rem 0 0;
+}
+
+.phone-screens img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-2);
+  border-radius: clamp(0.8rem, 2.5vw, 1.8rem);
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.phone-screens[hidden] {
+  display: none;
+}
+
+.phone-video {
+  display: block;
+  width: min(100%, 20rem);
+  aspect-ratio: 414 / 896;
+  margin: 4rem auto 0;
+  border: 1px solid var(--line-2);
+  border-radius: 1.8rem;
+  background: #000;
+}

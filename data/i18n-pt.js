@@ -79,31 +79,20 @@ export const pt = {
     modelLabel: 'Modelo de machine learning',
     modelAccuracy: 'Acerto no planejamento semestral',
     evaluationContext: 'Validação prática retrospectiva de 8 produtos, com dados de 2025. Resultado informado pelo desenvolvedor.',
-    baselineContext: 'No mesmo ano, o planejamento anterior registrou 35% de acerto trimestral. Os resultados usam períodos de agregação diferentes e não constituem uma comparação direta.'
+    simulationNote: 'Simulação ilustrativa.'
   },
   projects: {
     title: 'Projetos',
+    videoLabels: { open: '▶ Ver vídeo (33 s)', close: 'Voltar às telas' },
     linkLabels: { demo: 'Demo (com login)', testImages: 'Imagens de teste', code: 'Código e conta de teste' },
-    subtitle: 'Trabalhos e experimentos em dados, IoT e visão computacional',
+    subtitle: 'Visão computacional aplicada a um problema real de controle de pragas',
     items: {
-      '01': {
-        category: 'Dados',
-        title: 'Hospital Data Analytics',
-        visualCaption: 'Dados hospitalares · análise exploratória',
-        description: 'Análise exploratória de dados hospitalares, gerando indicadores para apoiar decisões.'
-      },
-      '02': {
-        category: 'IoT',
-        title: 'IoT Fish Farming Simulator',
-        visualCaption: 'Piscicultura · simulação de sensores',
-        description: 'Simulador de sensores para monitoramento de piscicultura, aplicando conceitos de IoT.'
-      },
       trapinsight: {
         category: 'Visão computacional',
         title: 'TrapSight',
         description: 'Mede pela foto quanto de uma armadilha adesiva já está coberta por insetos e estima em quantos dias ela satura, para decidir a hora de trocar o refil. Segmentação com U-Net (Dice 0,966 em imagens sintéticas), API e app instalável.',
         status: 'Protótipo · validação com fotos reais pendente',
-        visualCaption: 'Armadilha adesiva · cobertura por visão computacional'
+        visualCaption: 'Telas em iPhone 11 simulado · dados fictícios'
       }
     }
   },

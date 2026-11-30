@@ -8,7 +8,7 @@ export const personalData = {
     phone: '(14) 99113-2420',
     linkedin: 'https://linkedin.com/in/pedro-lucas-francisco',
     github: 'https://github.com/plfrancisco',
-    resumeUrl: 'public/curriculo.pdf' // a definir
+    resumeUrl: '' // ex.: 'public/curriculo.pdf'; vazio esconde o botão
   },
   bio: {
     text: 'Estudante de Tecnologia em Sistemas Inteligentes na FATEC Pompeia. Estagiário no Laboratório de Solos da Fundação Shunji Nishimura e participante do Inova Skill 2026, onde atuei como desenvolvedor do Síntegra Twin pela Síntegra, empresa do Grupo Jacto.'
@@ -48,26 +48,8 @@ export const personalData = {
   },
   projects: [
     {
-      id: '01',
-      category: 'Dados',
-      title: 'Hospital Data Analytics',
-      description: 'Análise exploratória de dados hospitalares, gerando indicadores para apoiar decisões.',
-      stack: ['Python', 'Pandas', 'Matplotlib'],
-      visual: 'bars',
-      links: {}
-    },
-    {
-      id: '02',
-      category: 'IoT',
-      title: 'IoT Fish Farming Simulator',
-      description: 'Simulador de sensores para monitoramento de piscicultura, aplicando conceitos de IoT.',
-      stack: ['Python', 'IoT'],
-      visual: 'sonar',
-      links: {}
-    },
-    {
       id: 'trapinsight',
-      number: '03',
+      number: '01',
       category: 'Visão computacional',
       title: 'TrapSight',
       description: 'Mede pela foto quanto de uma armadilha adesiva já está coberta por insetos e estima em quantos dias ela satura, para decidir a hora de trocar o refil. Segmentação com U-Net (Dice 0,966 em imagens sintéticas), API e app instalável.',
@@ -75,6 +57,8 @@ export const personalData = {
       featured: true,
       stack: ['Python', 'TypeScript', 'FastAPI', 'Docker'],
       visual: 'vision',
+      screens: ['public/projects/trapsight-login.png', 'public/projects/trapsight-painel.png', 'public/projects/trapsight-resultado.png'],
+      video: 'public/projects/trapsight-iphone11.webm',
       links: {
         demo: 'https://trapsight-pi3.vercel.app',
         testImages: 'https://drive.google.com/drive/folders/1LM5Ic8GyqEot9uloRpY9bP8apuJfk5iB?usp=drive_link',
