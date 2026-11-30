@@ -51,13 +51,6 @@
   color: var(--muted);
 }
 
-.twin-illustrative {
-  margin-top: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-
 /* Palco + painel */
 .twin {
   position: relative;

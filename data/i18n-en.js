@@ -79,8 +79,7 @@ export const en = {
     modelLabel: 'Machine learning model',
     modelAccuracy: 'Half-year planning accuracy',
     evaluationContext: 'Retrospective practical validation across 8 products using 2025 data. Result reported by the developer.',
-    baselineContext: 'In the same year, the previous planning process recorded 35% quarterly accuracy. The results use different aggregation periods and are not a direct comparison.',
-    illustrativeNote: 'Illustrative flow and curve. The 80% refers to the half-year practical validation reported by the developer, not the complement of the report’s quarterly error.'
+    baselineContext: 'In the same year, the previous planning process recorded 35% quarterly accuracy. The results use different aggregation periods and are not a direct comparison.'
   },
   projects: {
     title: 'Projects',

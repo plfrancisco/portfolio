@@ -79,8 +79,7 @@ export const pt = {
     modelLabel: 'Modelo de machine learning',
     modelAccuracy: 'Acerto no planejamento semestral',
     evaluationContext: 'Validação prática retrospectiva de 8 produtos, com dados de 2025. Resultado informado pelo desenvolvedor.',
-    baselineContext: 'No mesmo ano, o planejamento anterior registrou 35% de acerto trimestral. Os resultados usam períodos de agregação diferentes e não constituem uma comparação direta.',
-    illustrativeNote: 'Fluxo e curva ilustrativos. Os 80% se referem à validação prática semestral informada pelo desenvolvedor, não ao complemento do erro trimestral do relatório.'
+    baselineContext: 'No mesmo ano, o planejamento anterior registrou 35% de acerto trimestral. Os resultados usam períodos de agregação diferentes e não constituem uma comparação direta.'
   },
   projects: {
     title: 'Projetos',
