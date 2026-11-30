@@ -37,6 +37,7 @@ function createProjectCard(project) {
   const card = document.createElement('article');
   const classNames = ['project-card'];
   if (project.featured) classNames.push('project-card--featured');
+  if (project.screens) classNames.push('project-card--media');
   if (project.status) classNames.push(`project-card--${project.status}`);
   card.className = classNames.join(' ');
   card.dataset.projectId = project.id;
@@ -94,7 +95,7 @@ function createProjectCard(project) {
   const caption = document.createElement('span');
   caption.className = 'project-viz-caption';
   caption.dataset.projectVisualCaption = '';
-  visualFrame.appendChild(caption);
+  if (!project.screens) visualFrame.appendChild(caption);
   const motionToggle = document.createElement('button');
   motionToggle.type = 'button';
   motionToggle.className = 'vision-toggle';
@@ -106,7 +107,7 @@ function createProjectCard(project) {
     applyProjectTranslations();
   });
   if (!project.screens) content.appendChild(motionToggle);
-  if (project.video) content.appendChild(createVideoToggle(project.video, visualFrame));
+  if (project.video) content.appendChild(createVideoReel(project.video, visualFrame));
 
   title.id = 'project-' + project.id + '-title';
   card.setAttribute('aria-labelledby', title.id);
@@ -121,32 +122,81 @@ function createProjectCard(project) {
   return card;
 }
 
-/** Alterna entre as telas e o vídeo; o arquivo só é baixado no primeiro clique. */
-function createVideoToggle(source, frame) {
+/**
+ * Ciclo contínuo: o vídeo passa em 2x, desfoca e revela as telas, e recomeça.
+ * Só roda com o card visível; com movimento reduzido, fica parado nas telas.
+ */
+function createVideoReel(source, frame) {
+  const screens = frame.querySelector('.phone-screens');
+  const reel = document.createElement('div');
+  reel.className = 'phone-reel is-showing-screens';
+  screens.replaceWith(reel);
+
+  const video = document.createElement('video');
+  video.className = 'phone-video';
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'none';
+  video.defaultPlaybackRate = 2;
+  video.src = source;
+  reel.append(video, screens);
+
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'vision-toggle';
   button.dataset.videoToggle = '';
-  button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => {
-    const open = frame.querySelector('video');
-    if (open) {
-      open.remove();
+
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  let showingVideo = false;
+  let timer = 0;
+
+  const showScreens = (value) => reel.classList.toggle('is-showing-screens', value);
+
+  const playVideo = () => {
+    showingVideo = true;
+    showScreens(false);
+    video.playbackRate = 2;
+    video.play().catch(() => showScreens(true));
+  };
+
+  const holdScreens = () => {
+    showingVideo = false;
+    showScreens(true);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      video.currentTime = 0;
+      playVideo();
+    }, 10000);
+  };
+
+  const update = () => {
+    clearTimeout(timer);
+    button.setAttribute('aria-pressed', String(paused));
+    if (paused || !visible) {
+      video.pause();
+      if (paused) showScreens(!showingVideo);
     } else {
-      const video = document.createElement('video');
-      video.className = 'phone-video';
-      video.src = source;
-      video.controls = true;
-      video.muted = true;
-      video.playsInline = true;
-      frame.appendChild(video);
-      video.play().catch(() => {});
-      video.scrollIntoView({ block: 'nearest' });
+      playVideo();
     }
-    frame.querySelector('.phone-screens').hidden = !open;
-    button.setAttribute('aria-pressed', String(!open));
+  };
+
+  video.addEventListener('ended', holdScreens);
+  video.addEventListener('error', () => {
+    showScreens(true);
+    button.hidden = true;
+  });
+  button.addEventListener('click', () => {
+    paused = !paused;
+    update();
     applyProjectTranslations();
   });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }, { threshold: 0.15 }).observe(reel);
+
+  button.setAttribute('aria-pressed', String(paused));
   return button;
 }
 
@@ -186,7 +236,7 @@ function applyProjectTranslations() {
     const videoToggle = card.querySelector('[data-video-toggle]');
     if (videoToggle) {
       const labels = DICTIONARIES[getCurrentLang()].projects.videoLabels;
-      videoToggle.textContent = videoToggle.getAttribute('aria-pressed') === 'true' ? labels.close : labels.open;
+      videoToggle.textContent = videoToggle.getAttribute('aria-pressed') === 'true' ? labels.play : labels.pause;
     }
     const toggle = card.querySelector('[data-vision-toggle]');
     if (toggle) toggle.textContent = getCurrentLang() === 'en' ? (toggle.getAttribute('aria-pressed') === 'true' ? 'Play visual' : 'Pause visual') : (toggle.getAttribute('aria-pressed') === 'true' ? 'Reproduzir visual' : 'Pausar visual');

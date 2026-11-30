@@ -412,8 +412,7 @@
   grid-template-columns: repeat(3, minmax(0, 15rem));
   justify-content: center;
   align-items: start;
-  gap: clamp(0.5rem, 2vw, 1.5rem);
-  padding: 4rem 0 0;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
 }
 
 .phone-screens img {
@@ -424,16 +423,61 @@
   box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.45);
 }
 
-.phone-screens[hidden] {
-  display: none;
+/* Vídeo e telas ocupam o mesmo espaço e se alternam com desfoque */
+.phone-reel {
+  display: grid;
+  align-items: center;
+}
+
+.phone-reel > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity 0.9s ease, filter 0.9s ease;
+}
+
+.phone-reel > .phone-screens,
+.phone-reel.is-showing-screens > .phone-video {
+  opacity: 0;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.phone-reel.is-showing-screens > .phone-screens {
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
 }
 
 .phone-video {
   display: block;
-  width: min(100%, 20rem);
+  justify-self: center;
+  width: min(100%, 16rem);
   aspect-ratio: 414 / 896;
-  margin: 4rem auto 0;
   border: 1px solid var(--line-2);
   border-radius: 1.8rem;
   background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-reel > * {
+    transition: none;
+  }
+}
+
+/* Em telas largas, o vídeo ocupa o espaço ao lado do texto */
+.project-card--featured.project-card--media .project-viz-frame {
+  min-height: 0;
+  align-self: center;
+}
+
+@media (min-width: 1100px) {
+  .project-card--featured.project-card--media {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .project-card--media .project-card__title {
+    font-size: clamp(3rem, 5vw, 4.75rem);
+  }
 }

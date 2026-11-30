@@ -83,7 +83,7 @@ export const en = {
   },
   projects: {
     title: 'Projects',
-    videoLabels: { open: '▶ Watch video (33 s)', close: 'Back to screens' },
+    videoLabels: { play: 'Play video', pause: 'Pause video' },
     linkLabels: { demo: 'Demo (login required)', testImages: 'Test images', code: 'Code and test account' },
     subtitle: 'Computer vision applied to a real pest-control problem',
     items: {
@@ -91,8 +91,7 @@ export const en = {
         category: 'Computer vision',
         title: 'TrapSight',
         description: 'Measures from a photo how much of a sticky trap is already covered by insects and estimates how many days until it saturates, so the refill is replaced at the right time. U-Net segmentation (Dice 0.966 on synthetic images), API, and installable app.',
-        status: 'Prototype · real-photo validation pending',
-        visualCaption: 'Screens on a simulated iPhone 11 · sample data'
+        status: 'Prototype · real-photo validation pending'
       }
     }
   },

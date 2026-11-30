@@ -83,7 +83,7 @@ export const pt = {
   },
   projects: {
     title: 'Projetos',
-    videoLabels: { open: '▶ Ver vídeo (33 s)', close: 'Voltar às telas' },
+    videoLabels: { play: 'Reproduzir vídeo', pause: 'Pausar vídeo' },
     linkLabels: { demo: 'Demo (com login)', testImages: 'Imagens de teste', code: 'Código e conta de teste' },
     subtitle: 'Visão computacional aplicada a um problema real de controle de pragas',
     items: {
@@ -91,8 +91,7 @@ export const pt = {
         category: 'Visão computacional',
         title: 'TrapSight',
         description: 'Mede pela foto quanto de uma armadilha adesiva já está coberta por insetos e estima em quantos dias ela satura, para decidir a hora de trocar o refil. Segmentação com U-Net (Dice 0,966 em imagens sintéticas), API e app instalável.',
-        status: 'Protótipo · validação com fotos reais pendente',
-        visualCaption: 'Telas em iPhone 11 simulado · dados fictícios'
+        status: 'Protótipo · validação com fotos reais pendente'
       }
     }
   },
