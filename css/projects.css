@@ -381,3 +381,27 @@
     transform: none;
   }
 }
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.project-card__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgba(242, 178, 76, 0.36);
+  border-radius: var(--radius-pill);
+  color: var(--gold-ink);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.project-card__links a:hover,
+.project-card__links a:focus-visible {
+  border-color: var(--gold);
+}

@@ -108,14 +108,37 @@ function createProjectCard(project) {
   top.append(number, metadata);
   content.append(top, title, description);
   if (stack.textContent) content.appendChild(stack);
+  const links = createProjectLinks(project.links);
+  if (links) content.appendChild(links);
   const toggle = content.querySelector('.vision-toggle');
   if (toggle) content.appendChild(toggle);
   card.append(content, visualFrame);
   return card;
 }
 
+/** Links externos do projeto; os rótulos vêm do dicionário de idioma. */
+function createProjectLinks(links = {}) {
+  const entries = Object.entries(links);
+  if (!entries.length) return null;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'project-card__links';
+  entries.forEach(([kind, url]) => {
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.dataset.linkKind = kind;
+    wrapper.appendChild(anchor);
+  });
+  return wrapper;
+}
+
 function applyProjectTranslations() {
   const translations = DICTIONARIES[getCurrentLang()].projects.items;
+  const linkLabels = DICTIONARIES[getCurrentLang()].projects.linkLabels;
+  document.querySelectorAll('[data-link-kind]').forEach((anchor) => {
+    anchor.textContent = linkLabels[anchor.dataset.linkKind] + ' ↗';
+  });
   document.querySelectorAll('.project-card').forEach((card) => {
     const translated = translations[card.dataset.projectId];
     if (!translated) return;

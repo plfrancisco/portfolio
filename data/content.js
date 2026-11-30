@@ -75,7 +75,11 @@ export const personalData = {
       featured: true,
       stack: ['Python', 'TypeScript', 'FastAPI', 'Docker'],
       visual: 'vision',
-      links: {}
+      links: {
+        demo: 'https://trapsight-pi3.vercel.app',
+        testImages: 'https://drive.google.com/drive/folders/1LM5Ic8GyqEot9uloRpY9bP8apuJfk5iB?usp=drive_link',
+        code: 'https://github.com/plfrancisco/trapsight-pi3'
+      }
     }
   ],
   timeline: {

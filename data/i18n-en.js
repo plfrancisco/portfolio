@@ -83,6 +83,7 @@ export const en = {
   },
   projects: {
     title: 'Projects',
+    linkLabels: { demo: 'Demo (login required)', testImages: 'Test images', code: 'Code and test account' },
     subtitle: 'Selected work and experiments in data, IoT, and computer vision',
     items: {
       '01': {
