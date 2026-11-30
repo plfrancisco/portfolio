@@ -1,37 +1,43 @@
 # Pedro Lucas Francisco — Portfólio
 
-Portfólio pessoal interativo, pensado como uma navegação por uma rede neural:
-o fundo é um céu de nós em movimento e cada seção é parte dessa rede.
+**Portfólio pessoal interativo, navegado como uma rede neural: o fundo é um céu de nós em movimento e cada seção é parte dessa rede.**
+
+![Status: publicado](https://img.shields.io/badge/status-publicado-0F766E)
+![HTML, CSS e JavaScript](https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-sem%20build-0F766E)
+![GitHub Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-0F766E)
+
+## Demonstração
 
 **Site:** <https://plfrancisco.github.io/portfolio/>
 
-## O que tem no site
+## O que entrega
 
-- **Síntegra Twin** — gêmeo digital de previsão de demanda que se narra
-  sozinho: três agentes (Scout, Keeper e Director) processam eventos em
-  tempo real e a previsão reage a cenários injetados.
-- **Projetos** — soluções em dados, IoT e visão computacional.
-- **Rede de competências** — grafo interativo com as tecnologias que uso;
-  passar o mouse acende as conexões e clicar filtra os projetos relacionados.
-- **Trajetória** — experiência e formação, alternáveis por abas.
-- **Contato** — links e cópia rápida do e-mail.
-- **PT/EN** — troca de idioma sem recarregar a página.
+- **Síntegra Twin:** gêmeo digital de previsão de demanda que se narra sozinho. Três agentes (Scout, Keeper e Director) processam eventos e a previsão reage a cenários injetados.
+- **Projetos:** soluções em dados, IoT e visão computacional, com links para demonstração e código quando disponíveis.
+- **Rede de competências:** grafo interativo das tecnologias que uso. Passar o mouse acende as conexões e clicar filtra os projetos relacionados.
+- **Trajetória:** experiência e formação, alternadas por abas.
+- **Contato:** links e cópia rápida do e-mail.
+- **PT/EN:** troca de idioma sem recarregar a página.
 
-## Stack
+## Tecnologias
 
-HTML, CSS e JavaScript puros (ES modules), sem framework e sem etapa de
-build. Todas as animações são feitas em `<canvas>` à mão, e o site respeita
-`prefers-reduced-motion`.
+| Camada | Tecnologias |
+| --- | --- |
+| Interface | HTML, CSS e JavaScript puros (ES modules), sem framework |
+| Animações | Canvas e SVG, com respeito a `prefers-reduced-motion` |
+| Publicação | GitHub Pages, a partir da branch `main` |
 
-## Como rodar
+## Executar localmente
 
-Qualquer servidor estático serve. Por exemplo:
+Não há etapa de build; qualquer servidor estático serve. Por exemplo, com Python:
 
 ```bash
+git clone https://github.com/plfrancisco/portfolio.git
+cd portfolio
 python -m http.server 8000
 ```
 
-Depois é só abrir `http://localhost:8000`.
+Depois abra <http://localhost:8000>.
 
 ## Estrutura
 
@@ -43,7 +49,14 @@ data/     conteúdo e dicionários PT/EN
 public/   imagens e logos das tecnologias
 ```
 
+O conteúdo dos projetos fica em [`data/content.js`](data/content.js) e os textos por idioma em [`data/i18n-pt.js`](data/i18n-pt.js) e [`data/i18n-en.js`](data/i18n-en.js).
+
 ## Créditos
 
-Logos das tecnologias do [Simple Icons](https://simpleicons.org/); as marcas
-pertencem aos respectivos donos.
+Logos das tecnologias do [Simple Icons](https://simpleicons.org/); as marcas pertencem aos respectivos donos.
+
+## Autor
+
+**Pedro Lucas Francisco**, Tecnologia em Sistemas Inteligentes, Fatec Pompeia.
+
+[Portfólio](https://plfrancisco.github.io/portfolio/) · [GitHub](https://github.com/plfrancisco) · [LinkedIn](https://www.linkedin.com/in/pedro-lucas-francisco)
