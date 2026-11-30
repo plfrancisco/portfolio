@@ -3,6 +3,8 @@
 Portfólio pessoal interativo, pensado como uma navegação por uma rede neural:
 o fundo é um céu de nós em movimento e cada seção é parte dessa rede.
 
+**Site:** <https://plfrancisco.github.io/portfolio/>
+
 ## O que tem no site
 
 - **Síntegra Twin** — gêmeo digital de previsão de demanda que se narra
